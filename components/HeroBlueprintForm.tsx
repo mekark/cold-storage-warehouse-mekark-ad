@@ -16,11 +16,14 @@ const labelClass = "text-[14px] font-bold leading-[normal] text-white";
 export default function HeroBlueprintForm({
   idPrefix = "bh",
   anchorId,
+  titleAs: Title = "h3",
 }: {
   /** Prefix for field ids, so two copies of the form never share an id */
   idPrefix?: string;
   /** id of the card itself (scroll target for the "Request an Estimate" links) */
   anchorId?: string;
+  /** "p" on repeat copies, so the page has the card title as a heading only once */
+  titleAs?: "h3" | "p";
 }) {
   const {
     values,
@@ -52,9 +55,9 @@ export default function HeroBlueprintForm({
   return (
     <div id={anchorId} className="flex w-full max-w-[659px] shrink-0 flex-col items-center gap-[26px] self-center rounded-[31.931px] bg-white/10 px-5 py-[32px] shadow-[0px_26.428px_88.092px_0px_rgba(0,0,0,0.45)] backdrop-blur-[15px] sm:px-[50px] sm:py-[44px] min-[1024px]:mt-[1.08px] min-[1024px]:mr-[45px] min-[1024px]:w-[659px]">
       <div className="flex w-full flex-col items-center gap-[6px] text-center">
-        <h3 className="w-full text-[19px] leading-[normal] font-extrabold text-white sm:text-[24px]">
+        <Title className="w-full text-[19px] leading-[normal] font-extrabold text-white sm:text-[24px]">
           Request Your Cold Storage Engineering Blueprint &amp; Quote
-        </h3>
+        </Title>
         <div className="flex w-full flex-col items-center justify-center">
           <p className="w-full text-[12px] leading-[normal] font-medium text-white sm:text-[14px]">
             Get a custom chamber layout, thermal specification &amp; turnkey cost estimate.

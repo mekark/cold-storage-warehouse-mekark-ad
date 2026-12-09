@@ -180,7 +180,7 @@ export default function LeadBlueprintSection() {
             </div>
 
             <div className="order-2 lg:absolute lg:top-1/2 lg:left-[1068px] lg:order-none lg:-translate-y-1/2">
-              <HeroBlueprintForm idPrefix="cta" />
+              <HeroBlueprintForm idPrefix="cta" titleAs="p" />
             </div>
           </div>
         </div>

@@ -79,14 +79,34 @@ select {
   animation: hero-logo-marquee 40s linear infinite;
 }
 
-/* Phone: no marquee, just the first four logos spread across the card. */
+/* Logo tiles: one sprite of 19 cards (166.94x74.19, 30 gap) exported at 1x.
+   Desktop: cards at full size with a 30px gap, so the tile pitch is 196.94px. */
+.logo-tile {
+  width: 196.94px;
+  height: 74.19px;
+  flex: none;
+  background-image: url("/cold-storage-warehouse-static/Images/hero/clients/logos-figma.webp");
+  background-size: 3712px 74.19px;
+  background-position-x: calc(var(--i) * -196.94px);
+  background-repeat: no-repeat;
+}
+
+/* Phone: card 81x36 (pitch 95.55px), only the `m` logos, ordered by --o. */
+@media (max-width: 639.98px) {
+  .logo-tile {
+    order: var(--o);
+    width: 95.55px;
+    height: 40px;
+    background-size: 1801.1px 36px;
+    background-position-x: calc(var(--i) * -95.55px);
+    background-position-y: 2px;
+  }
+}
+
+/* Phone: faster carousel. */
 @media (max-width: 639px) {
   .hero-logo-track {
-    animation: none;
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
-    padding-right: 0;
+    animation-duration: 20s;
   }
 }
 

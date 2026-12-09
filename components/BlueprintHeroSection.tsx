@@ -11,25 +11,29 @@ import {
 } from "@/components/heroData";
 import { assetUrl } from "@/lib/assetPrefix";
 
-// Client logos (each sits in a 90x40 chip): `scale` zooms logos whose artwork has
-// extra padding inside the file; the rest use the default 34px height.
+// Client logos: one sprite, logos-figma.webp (19 cards, white card baked in), shared by phone and desktop.
+// `m` = shown in the phone carousel (value is its order there); tablet/desktop show all. Order here = order in the sprite; the sprite index is the array position. See .logo-tile in globals.css.
 const CLIENT_LOGOS = [
-  { name: "L&T", src: "/Images/hero/clients/lt.webp", scale: 1 },
-  { name: "CAT", src: "/Images/hero/mobile-cat.webp", scale: 1 },
-  { name: "TVS", src: "/Images/hero/mobile-tvs.webp", scale: 1.15 },
-  { name: "Tata", src: "/Images/hero/mobile-tata.webp", scale: 1, crop: true },
-  { name: "VWU", src: "/Images/hero/clients/vwu.webp", scale: 1 },
-  { name: "Schwing Stetter", src: "/Images/hero/clients/stetter.webp", scale: 1.6 },
-  { name: "SRF", src: "/Images/hero/clients/srf.webp", scale: 1.6 },
-  { name: "Saveetha", src: "/Images/hero/clients/saveetha.webp", scale: 1.2 },
-  { name: "Sarvam Safety", src: "/Images/hero/clients/sarvam.webp", scale: 1 },
-  { name: "Reliance", src: "/Images/hero/clients/reliance.webp", scale: 1.2 },
-  { name: "Orbittal", src: "/Images/hero/clients/orbittal.webp", scale: 1.2 },
-  { name: "NS Instruments", src: "/Images/hero/clients/nsi.webp", scale: 1 },
-  { name: "MRF", src: "/Images/hero/clients/mrf.webp", scale: 1 },
-  { name: "LA Freightlift", src: "/Images/hero/clients/laf.webp", scale: 1.2 },
-  { name: "Komatsu", src: "/Images/hero/clients/komatsu.webp", scale: 1 },
-] as const;
+  { name: "Bosch" },
+  { name: "Schwing Stetter" },
+  { name: "Danfoss" },
+  { name: "Kryolan" },
+  { name: "Toyota", m: 4 },
+  { name: "Honda", m: 3 },
+  { name: "Caterpillar", m: 1 },
+  { name: "Komatsu" },
+  { name: "Pou Chen Group", m: 5 },
+  { name: "Nokia" },
+  { name: "Johnson Electric" },
+  { name: "Tata Electronics", m: 2 },
+  { name: "L&T", m: 6 },
+  { name: "Reliance" },
+  { name: "TVS", m: 7 },
+  { name: "JK Tyre" },
+  { name: "Sanmar" },
+  { name: "NSI" },
+  { name: "DMart" },
+];
 
 const STATS = [
   { value: "300", suffix: "+", label: "Projects", width: "sm:w-[145.333px]" },
@@ -125,7 +129,7 @@ export default function BlueprintHeroSection() {
 
                 {/* DESCRIPTION */}
                 <div className="flex w-full flex-col gap-[16px] min-[1700px]:max-w-[891px]">
-                  <p className="w-full text-[14px] leading-[normal] font-normal text-[#F3F3F3] sm:text-[22px] sm:text-[#A9A9A9] sm:leading-[28px]">
+                  <p className="w-full text-[14px] leading-[22px] font-normal text-[#F3F3F3] sm:text-[22px] sm:text-[#A9A9A9] sm:leading-[34px]">
                     Zero thermal leakage. Precision-engineered refrigerated warehouse construction from
                     +15°C down to -25°C for Food Processing, Dairy, Pharma,
                     Seafood & Cold Chain 3PLs.
@@ -155,42 +159,18 @@ export default function BlueprintHeroSection() {
                     Trusted Across India
                   </p>
 
-                  <div className="absolute top-[55px] right-[16px] left-[16px] h-[63px] overflow-hidden sm:right-auto sm:left-[32.17px] sm:w-[789px] sm:max-w-[calc(100%-64px)]">
-                    {/* Desktop/tablet: scrolling track, two identical sets for a seamless loop.
-                        Phone: static row of the first four logos (see globals.css). */}
-                    <div className="hero-logo-track absolute top-[calc(50%-0.5px)] left-0 flex w-max -translate-y-1/2 items-center gap-[50px] pr-[50px]">
-                      {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((logo, index) => (
-                        <div
-                          key={`${logo.name}-${index}`}
-                          className={`relative h-[40px] w-[90px] shrink-0 rounded-[8px] bg-[#F9F6F7] max-sm:w-[64px] max-sm:overflow-hidden ${index >= 4 ? "max-sm:hidden" : ""}`}
+                  <div className="hero-logo-strip absolute top-[55px] right-[16px] left-[16px] h-[75px] overflow-hidden max-sm:motion-reduce:overflow-x-auto sm:right-auto sm:left-[32.17px] sm:w-[789px] sm:max-w-[calc(100%-64px)]">
+                    {/* One strip for every screen size: two identical sets for a seamless loop. */}
+                    <div className="hero-logo-track absolute top-[calc(50%-0.5px)] left-0 flex w-max -translate-y-1/2 items-center">
+                      {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map(({ name, m }, index) => (
+                        <span
+                          key={`${name}-${index}`}
+                          className={`logo-tile ${m === undefined ? "max-sm:hidden" : ""} ${index >= CLIENT_LOGOS.length ? "max-sm:motion-reduce:hidden" : ""}`}
+                          style={{ "--i": index % CLIENT_LOGOS.length, "--o": (index >= CLIENT_LOGOS.length ? 7 : 0) + (m ?? 0) } as React.CSSProperties}
+                          role={index < CLIENT_LOGOS.length ? "img" : undefined}
+                          aria-label={index < CLIENT_LOGOS.length ? name : undefined}
                           aria-hidden={index >= CLIENT_LOGOS.length}
-                        >
-                          {"crop" in logo ? (
-                            // emblem + "TATA" crop of the full Tata Electronics artwork
-                            <span className="absolute top-1/2 left-1/2 size-8 -translate-x-1/2 -translate-y-1/2 overflow-hidden">
-                              <Image
-                                src={logo.src}
-                                alt={index < CLIENT_LOGOS.length ? logo.name : ""}
-                                width={96}
-                                height={96}
-                                sizes="96px"
-                                className="pointer-events-none absolute top-[-69.9%] left-[-100%] h-[301.97%] w-[300%] max-w-none"
-                              />
-                            </span>
-                          ) : (
-                          <Image
-                            src={logo.src}
-                            alt={index < CLIENT_LOGOS.length ? logo.name : ""}
-                            width={120}
-                            height={40}
-                            className="pointer-events-none absolute top-1/2 left-1/2 h-[34px] w-auto max-w-[calc(100%-12px)] -translate-x-1/2 -translate-y-1/2 object-contain max-sm:h-[34px]!"
-                            style={{
-                              height: logo.scale === 1 ? 34 : 40,
-                              scale: logo.scale === 1 ? undefined : logo.scale,
-                            }}
-                          />
-                          )}
-                        </div>
+                        />
                       ))}
                     </div>
                   </div>

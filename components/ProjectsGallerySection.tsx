@@ -4,7 +4,6 @@ import ScaledCanvas from "@/components/ScaledCanvas";
 
 const DESIGN_WIDTH = 1920;
 
-const VIEW_ALL_HREF = "https://www.mekark.com/projects/completed-projects";
 
 type Tile = {
   src: string;
@@ -66,18 +65,6 @@ export default function ProjectsGallerySection() {
                 />
               </div>
             ))}
-          </div>
-
-          {/* tablet only (640px - 1023px) */}
-          <div className="hidden justify-center sm:max-[1023px]:flex sm:max-[1023px]:w-full">
-            <a
-              href={VIEW_ALL_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center rounded-[8.809px] bg-[#C4161C] px-10 py-4 text-center text-[20px] font-extrabold whitespace-nowrap text-[#F5F5F5] drop-shadow-[0px_8.809px_17.618px_rgba(196,22,28,0.3)]"
-            >
-              View All →
-            </a>
           </div>
         </div>
       </ScaledCanvas>
