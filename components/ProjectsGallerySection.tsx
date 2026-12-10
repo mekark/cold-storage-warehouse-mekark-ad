@@ -75,6 +75,29 @@ function ViewAllButton({ className }: { className: string }) {
   );
 }
 
+function CompactCaption({ caption, small }: { caption: NonNullable<Tile["caption"]>; small?: boolean }) {
+  const hasArea = /^\d/.test(caption.area);
+  return (
+    <>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+      <div className={`absolute right-0 bottom-0 left-0 flex flex-col text-white ${small ? "gap-[6px] p-[14px]" : "gap-[8px] p-[18px]"}`}>
+        <p className={`font-semibold ${small ? "text-[17px]" : "text-[20px]"}`}>{caption.name}</p>
+        <div className="h-px w-full bg-white/80" />
+        <div className="flex items-center gap-[8px]">
+          <p className={`whitespace-nowrap font-medium ${small ? "text-[12px]" : "text-[14px]"}`}>
+            {hasArea && (
+              <span className={`font-extrabold ${small ? "text-[18px]" : "text-[22px]"}`}>{caption.area}</span>
+            )}{" "}
+            Sq.ft.
+          </p>
+          <div className={`w-[2px] shrink-0 bg-[#ED1D23] ${small ? "h-[16px]" : "h-[20px]"}`} />
+          <p className={`font-medium ${small ? "text-[11px]" : "text-[13px]"}`}>{caption.location}</p>
+        </div>
+      </div>
+    </>
+  );
+}
+
 export default function ProjectsGallerySection() {
   return (
     <section className={`${manrope.className} w-full bg-[#F9F6F7]`}>
@@ -156,6 +179,7 @@ export default function ProjectsGallerySection() {
                   quality={60}
                   className="object-cover"
                 />
+                {tile.caption && <CompactCaption caption={tile.caption} small />}
               </div>
             ))}
           </div>
@@ -180,6 +204,7 @@ export default function ProjectsGallerySection() {
                   sizes="50vw"
                   className="object-cover"
                 />
+                {tile.caption && <CompactCaption caption={tile.caption} />}
               </div>
             ))}
           </div>

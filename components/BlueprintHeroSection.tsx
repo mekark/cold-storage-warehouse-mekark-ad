@@ -195,7 +195,7 @@ export default function BlueprintHeroSection() {
                 </div>
 
                 {/* CTAs */}
-                <div className="flex items-center gap-[16px] sm:gap-[30px]">
+                <div className="flex items-center gap-[16px] max-sm:hidden sm:gap-[30px]">
                   <a
                     href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`}
                     target="_blank"
@@ -234,6 +234,43 @@ export default function BlueprintHeroSection() {
 
               {/* FORM CARD */}
               <HeroBlueprintForm idPrefix="bh" anchorId="enquiry-form" />
+
+              {/* CTAs (mobile: after the form) */}
+              <div className="flex w-full items-center justify-center gap-[16px] sm:hidden">
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex h-[55.333px] shrink-0 items-center justify-center gap-[9.623px] rounded-full bg-white px-[24.058px] py-[14.435px]"
+                >
+                  <span className="text-[16px] leading-[24.058px] font-bold whitespace-nowrap text-[#E5091F]">
+                    WhatsApp
+                  </span>
+                  <Image
+                    src={assetUrl("/Images/hero/wa.svg")}
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="size-[18px]"
+                  />
+                </a>
+
+                <a
+                  href={`tel:${PHONE_NUMBER}`}
+                  className="flex h-[55.333px] shrink-0 items-center justify-center gap-[9.623px] rounded-full border border-solid border-white px-[24.058px] py-[14.435px]"
+                >
+                  <span className="text-[16px] leading-[24.058px] font-bold whitespace-nowrap text-white">
+                    Call Now
+                  </span>
+                  <Image
+                    src={assetUrl("/Images/hero/phone.svg")}
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="size-[18px]"
+                  />
+                </a>
+              </div>
             </div>
           </section>
         </ScaledCanvas>
